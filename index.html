@@ -1664,39 +1664,44 @@
                         </div>
                     </article>
 
-                    <!-- Project 4: ROS 2 Obstacle Avoidance Robot -->
+                    <!-- Project 4: ROS 2 Obstacle Avoidance Robot — Edges Academy -->
                     <article class="project-card" data-category="robotics" data-aos="fade-up" data-aos-delay="70">
                         <div class="project-image">
                             <img src="project4.jpg"
-                                 alt="ROS 2 and Gazebo obstacle avoidance robot simulation"
+                                 alt="ROS 2 Jazzy autonomous obstacle avoidance robot in the custom Edges Academy Gazebo world"
                                  loading="lazy">
                             <span class="project-category">Robotics &amp; ROS 2</span>
                         </div>
 
                         <div class="project-content">
-                            <h3>ROS 2 Obstacle Avoidance Robot Simulation</h3>
+                            <h3>Obstacle Avoidance Robot — Edges Academy Simulation</h3>
 
                             <p>
-                                Designed and simulated a complete differential-drive obstacle avoidance robot for the ROS 2 Jazzy
-                                Modeling &amp; Simulation module. The system combines a custom URDF/Xacro robot, a Gazebo world
-                                inspired by the Edges For Training Academy, LiDAR sensing, and autonomous navigation behavior.
+                                Developed an autonomous differential-drive robot in ROS 2 Jazzy and Gazebo Harmonic,
+                                operating inside a detailed 3D recreation of Edges Academy. The environment was modeled
+                                in Blender and integrated into Gazebo, while a Python controller uses live 2D LiDAR data
+                                to navigate around walls, corridors, and furniture.
                             </p>
 
                             <ul class="project-points">
-                                <li>Built a custom URDF/Xacro robot model with differential-drive wheels, a caster wheel, physical properties, and a LiDAR sensor.</li>
-                                <li>Created a Gazebo world with halls, rooms, corridors, and static obstacles that require the robot to change direction.</li>
-                                <li>Configured ROS 2 control, the diff-drive controller, and LiDAR LaserScan publishing on <code>/scan</code>.</li>
-                                <li>Developed an obstacle-avoidance node that analyzes front, left, and right scan sectors and publishes safe velocity commands to <code>/cmd_vel</code>.</li>
-                                <li>Integrated launch files and RViz visualization to test the robot moving forward, stopping, turning toward a clearer path, and continuing safely.</li>
+                                <li>Modeled the Edges Academy environment in Blender, exported its 3D mesh and materials, and integrated the scene and collision geometry into a Gazebo SDF world.</li>
+                                <li>Created a modular robot description using URDF/Xacro, including the differential-drive base and 2D LiDAR sensor.</li>
+                                <li>Developed a Python ROS 2 node that reads LaserScan data from <code>/scan</code> and divides the scan into front, left, and right directional sectors.</li>
+                                <li>Implemented autonomous obstacle avoidance by publishing Twist velocity commands to <code>/cmd_vel</code>, stopping near obstacles and turning toward a clearer direction.</li>
+                                <li>Configured the ROS–Gazebo bridge, launch system, and RViz2 visualization for the robot, its state, and live LiDAR data.</li>
+                                <li>Included 2D map assets and YAML configuration for tuning safe distance, linear speed, angular speed, and front scan angle.</li>
                             </ul>
 
                             <div class="project-tech">
                                 <span>ROS 2 Jazzy</span>
-                                <span>Gazebo</span>
+                                <span>Gazebo Harmonic</span>
+                                <span>Blender</span>
                                 <span>URDF/Xacro</span>
-                                <span>LiDAR</span>
+                                <span>SDF</span>
+                                <span>2D LiDAR</span>
                                 <span>Python</span>
-                                <span>RViz</span>
+                                <span>RViz2</span>
+                                <span>ROS–Gazebo Bridge</span>
                             </div>
                         </div>
                     </article>
