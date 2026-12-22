@@ -2045,37 +2045,32 @@
                             <h3>Navi Hybrid Autonomous Navigation &amp; Deep Learning Stack</h3>
 
                             <p>
-                                A hybrid autonomous navigation system built in ROS 2 Jazzy and Gazebo Harmonic that pairs
-                                classical Nav2 global planning (AMCL + MPPI at 20 Hz) with a real-time PyTorch 1D-CNN + MLP
-                                local controller (30 Hz), an offline deterministic robot brain, and a PyQt5 Command Center
-                                dashboard for live telemetry and seamless mid-run mode switching.
+                                A hybrid ROS 2 Jazzy and Gazebo Harmonic navigation system combining
+                                classical Nav2 planning with a real-time PyTorch 1D-CNN local controller
+                                and a PyQt5 dashboard for live mode switching.
                             </p>
 
                             <ul class="project-points">
-                                <li><strong>Nav2 Expert Demonstration Collection:</strong> Built <code>dl_data_collector_node.py</code> to record 10 Hz synchronized episodes (LiDAR scans, robot-frame 0.85 m <code>/plan</code> lookahead states, and expert MPPI actions), collecting 3,625 raw frames across 8 <code>.npz</code> dataset files.</li>
-                                <li><strong>LiDAR Preprocessing &amp; Normalization:</strong> Processed 360-ray LaserScan measurements from <code>/scan</code> and normalized range data into <code>[0, 1]</code> for stable neural network input alongside the 6D state vector <code>[dx, dy, sin(&Delta;&theta;), cos(&Delta;&theta;), vx, wz]</code>.</li>
-                                <li><strong>Data Augmentation &amp; Turn Oversampling:</strong> Applied 2&times; left-right mirroring augmentation and 3&times; sharp-turn oversampling inside the offline trainer (<code>train_navi_dl.py</code>) to balance steering distribution and improve cornering and doorway recovery.</li>
-                                <li><strong>PyTorch Dual-Branch 1D-CNN Architecture:</strong> Designed <code>NaviLocalPolicyNet</code> (~130k parameters, &lt; 2 ms CPU inference), fusing a 3&times; Conv1D + ReLU (16 &rarr; 32 &rarr; 64 ch) LiDAR feature extractor with the 6D state branch into an MLP + Tanh head outputting <code>[vx_cmd, wz_cmd]</code> with a <code>1.25&times;</code> angular gain.</li>
-                                <li><strong>Training &amp; Model Checkpoint Generation:</strong> Trained the policy offline for 45 epochs using AdamW, CosineAnnealingLR, and SmoothL1Loss, generating the deployable checkpoint <code>navi_policy.pt</code>.</li>
-                                <li><strong>Real-Time Inference &amp; Live Nav2 Switching:</strong> Deployed <code>dl_navigator_node.py</code> at 30 Hz with a &plusmn;28&deg; (0.24 m) front-cone LiDAR safety shield for tight 0.90 m doorway entry, and integrated a <code>/dl/enable</code> toggle inside the 20 Hz PyQt5 dashboard to switch cleanly between Nav2 MPPI and the learned DL policy mid-run.</li>
+                                <li>Collected 3,625 synchronized Nav2 expert demonstration frames across 8 <code>.npz</code> datasets at 10 Hz.</li>
+                                <li>Preprocessed and normalized 360-ray 2D LiDAR scans to <code>[0, 1]</code> with a 6D lookahead state vector.</li>
+                                <li>Applied 2&times; left-right mirror augmentation and 3&times; sharp-turn oversampling to balance steering data.</li>
+                                <li>Built a dual-branch PyTorch 1D-CNN + MLP policy (~130k params) fusing LiDAR features with robot-frame state.</li>
+                                <li>Trained for 45 epochs (AdamW, CosineAnnealingLR, SmoothL1Loss) to generate the <code>navi_policy.pt</code> checkpoint.</li>
+                                <li>Deployed 30 Hz real-time inference with a &plusmn;28&deg; safety shield and live <code>/dl/enable</code> switching between Nav2 and the learned policy.</li>
                             </ul>
 
                             <div class="project-tech">
                                 <span>ROS 2 Jazzy</span>
-                                <span>Nav2 (MPPI / AMCL)</span>
+                                <span>Nav2</span>
                                 <span>PyTorch</span>
                                 <span>1D-CNN + MLP</span>
                                 <span>Gazebo Harmonic</span>
                                 <span>PyQt5</span>
                                 <span>2D LiDAR</span>
                                 <span>Python</span>
-                                <span>NumPy</span>
                             </div>
                         </div>
                     </article>
-                </div>
-            </div>
-        </section>
 
         <!-- =========================
              EXPERIENCE & LEADERSHIP
