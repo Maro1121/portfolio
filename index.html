@@ -2036,41 +2036,45 @@
                     <article class="project-card" data-category="robotics" data-aos="fade-up">
                         <div class="project-image">
                             <img src="project11.jpeg"
-                                 alt="Navi hybrid autonomous navigation and deep learning stack architecture"
+                                 alt="Navi full-stack autonomous differential-drive mobile robot system"
                                  loading="lazy">
                             <span class="project-category">Robotics &amp; Deep Learning</span>
                         </div>
 
                         <div class="project-content">
-                            <h3>Navi Hybrid Autonomous Navigation &amp; Deep Learning Stack</h3>
+                            <h3>Navi — Full-Stack Autonomous Mobile Robot System</h3>
 
                             <p>
-                                A hybrid ROS 2 Jazzy and Gazebo Harmonic navigation system combining
-                                classical Nav2 planning with a real-time PyTorch 1D-CNN local controller
-                                and a PyQt5 dashboard for live mode switching.
+                                A full-stack autonomous differential-drive robot built in ROS 2 Jazzy
+                                (Ubuntu 24.04) and Gazebo Harmonic, integrating a custom 3D digital twin,
+                                adaptive Nav2 planning, a PyTorch 1D-CNN policy, a PyQt5 control console,
+                                and remote MATLAB spectral diagnostics.
                             </p>
 
                             <ul class="project-points">
-                                <li>Collected 3,625 synchronized Nav2 expert demonstration frames across 8 <code>.npz</code> datasets at 10 Hz.</li>
-                                <li>Preprocessed and normalized 360-ray 2D LiDAR scans to <code>[0, 1]</code> with a 6D lookahead state vector.</li>
-                                <li>Applied 2&times; left-right mirror augmentation and 3&times; sharp-turn oversampling to balance steering data.</li>
-                                <li>Built a dual-branch PyTorch 1D-CNN + MLP policy (~130k params) fusing LiDAR features with robot-frame state.</li>
-                                <li>Trained for 45 epochs (AdamW, CosineAnnealingLR, SmoothL1Loss) to generate the <code>navi_policy.pt</code> checkpoint.</li>
-                                <li>Deployed 30 Hz real-time inference with a &plusmn;28&deg; safety shield and live <code>/dl/enable</code> switching between Nav2 and the learned policy.</li>
+                                <li><strong>Custom 3D Digital Twin:</strong> Modeled Edges Academy in Blender (24 assets, 17 PBR textures) with a modular Xacro/URDF robot and 360&deg; GPU LiDAR.</li>
+                                <li><strong>Staged Bringup &amp; Bridging:</strong> Built timed <code>navi.launch.py</code> and <code>ros_gz_bridge</code> pipelines for 3D navigation and 2D Turtlesim replay.</li>
+                                <li><strong>SLAM, Nav2 &amp; Adaptive Tuning:</strong> Combined <code>slam_toolbox</code>, AMCL, and MPPI with a NumPy MLP (<code>NaviParamNet</code>) for dynamic doorway tuning.</li>
+                                <li><strong>1D-CNN Imitation Learning:</strong> Collected <code>.npz</code> expert demos, applied 2&times; mirroring and 3&times; turn oversampling, and deployed a dual-branch PyTorch <code>NaviLocalPolicyNet</code>.</li>
+                                <li><strong>Dashboard, AI Assistant &amp; Logging:</strong> Built a PyQt5/PyQtGraph console for live telemetry and Nav2/DL switching, a natural-language room assistant, and 10 Hz CSV logging.</li>
+                                <li><strong>MATLAB Spectral Diagnostics:</strong> Connected Windows MATLAB R2023a via <code>rosbridge_server</code> WebSockets for 25 Hz FFT oscillation analysis (0.5&ndash;6.0 Hz), RMS jerk, and A/B benchmarking.</li>
                             </ul>
 
                             <div class="project-tech">
                                 <span>ROS 2 Jazzy</span>
-                                <span>Nav2</span>
-                                <span>PyTorch</span>
-                                <span>1D-CNN + MLP</span>
                                 <span>Gazebo Harmonic</span>
+                                <span>Nav2 / SLAM</span>
+                                <span>PyTorch</span>
+                                <span>1D-CNN</span>
+                                <span>Blender</span>
                                 <span>PyQt5</span>
-                                <span>2D LiDAR</span>
-                                <span>Python</span>
+                                <span>MATLAB</span>
                             </div>
                         </div>
                     </article>
+                </div>
+            </div>
+        </section>
 
         <!-- =========================
              EXPERIENCE & LEADERSHIP
