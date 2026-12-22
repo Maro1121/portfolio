@@ -2033,6 +2033,7 @@
                     </article>
 
                     <!-- Project 11: Navi Hybrid Autonomous Navigation & Deep Learning Stack -->
+                    <!-- Project 11: Navi Full-Stack Autonomous Mobile Robot System -->
                     <article class="project-card" data-category="robotics" data-aos="fade-up">
                         <div class="project-image">
                             <img src="project11.jpeg"
@@ -2047,17 +2048,18 @@
                             <p>
                                 A full-stack autonomous differential-drive robot built in ROS 2 Jazzy
                                 (Ubuntu 24.04) and Gazebo Harmonic, integrating a custom 3D digital twin,
-                                adaptive Nav2 planning, a PyTorch 1D-CNN policy, a PyQt5 control console,
-                                and remote MATLAB spectral diagnostics.
+                                adaptive Nav2 planning, a PyTorch 1D-CNN imitation learning pipeline, a
+                                PyQt5 operator console, and remote MATLAB spectral diagnostics.
                             </p>
 
                             <ul class="project-points">
-                                <li><strong>Custom 3D Digital Twin:</strong> Modeled Edges Academy in Blender (24 assets, 17 PBR textures) with a modular Xacro/URDF robot and 360&deg; GPU LiDAR.</li>
-                                <li><strong>Staged Bringup &amp; Bridging:</strong> Built timed <code>navi.launch.py</code> and <code>ros_gz_bridge</code> pipelines for 3D navigation and 2D Turtlesim replay.</li>
-                                <li><strong>SLAM, Nav2 &amp; Adaptive Tuning:</strong> Combined <code>slam_toolbox</code>, AMCL, and MPPI with a NumPy MLP (<code>NaviParamNet</code>) for dynamic doorway tuning.</li>
-                                <li><strong>1D-CNN Imitation Learning:</strong> Collected <code>.npz</code> expert demos, applied 2&times; mirroring and 3&times; turn oversampling, and deployed a dual-branch PyTorch <code>NaviLocalPolicyNet</code>.</li>
-                                <li><strong>Dashboard, AI Assistant &amp; Logging:</strong> Built a PyQt5/PyQtGraph console for live telemetry and Nav2/DL switching, a natural-language room assistant, and 10 Hz CSV logging.</li>
-                                <li><strong>MATLAB Spectral Diagnostics:</strong> Connected Windows MATLAB R2023a via <code>rosbridge_server</code> WebSockets for 25 Hz FFT oscillation analysis (0.5&ndash;6.0 Hz), RMS jerk, and A/B benchmarking.</li>
+                                <li>Modeled the Edges Academy indoor environment in Blender (24 assets, 17 PBR textures) with a modular Xacro/URDF robot and 360&deg; GPU LiDAR.</li>
+                                <li>Built a staged <code>navi.launch.py</code> bringup and <code>ros_gz_bridge</code> pipeline supporting live 3D navigation and 2D Turtlesim trajectory replay.</li>
+                                <li>Combined <code>slam_toolbox</code>, AMCL, and MPPI with a lightweight NumPy MLP (<code>NaviParamNet</code>) to dynamically tune parameters for narrow doorways.</li>
+                                <li>Recorded 3,625 synchronized Nav2 expert demonstration frames across 8 <code>.npz</code> datasets at 10 Hz, normalizing 360-ray LiDAR scans to <code>[0, 1]</code> with a 6D lookahead state vector.</li>
+                                <li>Applied 2&times; left-right mirror augmentation and 3&times; sharp-turn oversampling to train a dual-branch PyTorch 1D-CNN + MLP policy (<code>NaviLocalPolicyNet</code>, ~130k params) for 45 epochs, producing <code>navi_policy.pt</code>.</li>
+                                <li>Deployed the learned policy at 30 Hz with a &plusmn;28&deg; front-cone safety shield and instant Nav2/DL mode switching inside the PyQt5/PyQtGraph dashboard, alongside a natural-language room assistant and 10 Hz CSV logging.</li>
+                                <li>Connected a remote Windows MATLAB R2023a suite via <code>rosbridge_server</code> WebSockets for 25 Hz FFT oscillation analysis (0.5&ndash;6.0 Hz), RMS jerk, and A/B benchmarking.</li>
                             </ul>
 
                             <div class="project-tech">
@@ -2065,7 +2067,7 @@
                                 <span>Gazebo Harmonic</span>
                                 <span>Nav2 / SLAM</span>
                                 <span>PyTorch</span>
-                                <span>1D-CNN</span>
+                                <span>1D-CNN + MLP</span>
                                 <span>Blender</span>
                                 <span>PyQt5</span>
                                 <span>MATLAB</span>
